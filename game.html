@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Arcade Dash — Game</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/game.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Kochieng</a>
+      <button id="nav-toggle" aria-expanded="false" aria-controls="primary-nav">☰</button>
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a class="active" href="game.html">Game</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container game-page">
+    <section class="game-area">
+      <div class="game-panel">
+        <div class="controls">
+          <div class="difficulty">
+            <label>Difficulty:</label>
+            <button class="diff-btn" data-diff="easy">Simple</button>
+            <button class="diff-btn" data-diff="medium">Average</button>
+            <button id="difficult-btn" class="diff-btn locked" data-diff="hard">Difficult 🔒</button>
+          </div>
+
+          <div class="status">
+            <div>Score: <span id="score">0</span></div>
+            <div>High: <span id="highscore">0</span></div>
+          </div>
+
+          <div class="actions">
+            <button id="start-btn" class="btn">Start</button>
+            <button id="pause-btn" class="btn" disabled>Pause</button>
+            <button id="reset-btn" class="btn" disabled>Restart</button>
+            <button id="unlock-btn" class="btn">Unlock Pro</button>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="game-canvas" width="900" height="300" aria-label="Arcade Dash Game"></canvas>
+          <div id="overlay" class="overlay hidden">
+            <div class="overlay-inner">
+              <h2 id="overlay-title">Get Ready!</h2>
+              <p id="overlay-msg">Press <strong>Start</strong> or press <strong>Space</strong> to jump.</p>
+              <button id="overlay-close" class="btn">Play</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="instructions">
+          <h3>How to play</h3>
+          <ul>
+            <li>Press <strong>Space</strong> or <strong>Up Arrow</strong> to jump.</li>
+            <li>Avoid incoming obstacles — survive longer to score higher.</li>
+            <li>Choose difficulty: Simple → Average → Difficult (Pro unlock required).</li>
+            <li>High score is saved per difficulty in your browser.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Simple modal for mock purchase -->
+  <div id="purchase-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <h3>Unlock Pro — Difficult Mode</h3>
+      <p>Pro unlock includes: access to Difficult mode, premium color theme, and persistent badges. (This demo simulates a purchase.)</p>
+      <div class="modal-actions">
+        <button id="purchase-confirm" class="btn">Simulate Purchase</button>
+        <button id="purchase-cancel" class="btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Kochieng — Arcade Dash</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/game.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
